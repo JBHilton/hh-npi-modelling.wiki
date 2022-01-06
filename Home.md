@@ -22,24 +22,11 @@ Our model is implemented in Python, with parallel processing used to simulate la
 
 [[images/diagram.png|Diagram of household transmission]]
 
-## Impact of within- and between-household measures
+## Repository structure
 
-NPIs have mostly focused on social contacts outside of the household. What are
-the expected impacts of within-household measures focusing on ventilation and
-personal hygiene?
-
-We estimated the expected number of  secondary cases generated per household in
-the first three months of an epidemic with a starting prevalence of  0.001% and
-a doubling time of 3 days, similar to the early phase of the UK epidemic, given
-NPI packages which are able to achieve a 25% reduction in transmission rates at
-either the within- or between-household level, as well as under NPI’s targeting
-both levels and the baseline no-intervention scenario.
-
-We also considered the impact of "support bubble" exemptions to
-between-household NPI’s by simulating the epidemic when a given proportion of
-single-parent or size one households are merged with a randomly chosen
-household over a period of 100 days. We predict that these exemptions will have
-a limited impact on the overall effectiveness
+* The scripts in `model` directory contain objects, functions and class definitions needed to run the analyses
+* Each folder in the `examples` directory contains scripts for carrying out simulations and reproducing the results from our preprint
+* The files in the `inputs` directory contain demographic and social contact data which we use to parameterise the households model
 
 ## Reference
 
