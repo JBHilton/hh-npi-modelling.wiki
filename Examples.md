@@ -75,4 +75,4 @@ The simulations are carried out in `examples/external_isolation/parameter_sweep.
 * an array of detection rates;
 * an array of isolation probabilities.
 
-The output from 'examples/external_isolation/parameter_sweep.py' is used by 'examples/external_isolation/plot_sweep_results.py' to generate plots of each output array.
+The output from `examples/external_isolation/parameter_sweep.py` is used by `examples/external_isolation/plot_sweep_results.py` to generate plots of each output array.
