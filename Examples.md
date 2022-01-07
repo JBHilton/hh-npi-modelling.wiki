@@ -13,7 +13,7 @@ The scripts in this folder are used to simulate a single epidemic in a UK-like p
 8. Define the initial conditions _**H**(0)_ for the simulations based on a chosen starting prevalence of 0.00001 and a starting population immunity of zero. We also estimate the proportion of the population of individuals in each compartment given these initial conditions, _(S,E,P,I,R)_, which should be equal to _(0.99999, 0.00001, 0, 0, 0)_. This is not used anywhere subsequently in the code, but if printed to the console it serves as a useful confirmation that we have indeed chosen the correct initial conditions (lines 66-77);
 9. Define the timespan for the simulations and solve using `solve_ivp` (lines 78-79);
 10. Calculate the simulation outputs in terms of mean number of individuals per household in each epidemiological compartment, and save to file (lines 81-99).
-The outputs from `examples/uk/run.py` are used in two plotting scripts. The first, `plot_time_series.py` generates plots of the proportion of children and adults in each epidemiological compartment over the course of the simulation (not included in the accompanying preprint). The second, 'plot_exp_growth.py' generates a plot of prevalence over time plotted on a logarithmic scale on the same axis as an exponential growth curve with the same exponential growth rate which we callibrated the model input to. The closeness of these two curves demonstrates that the initial conditions we choose for our model place us near to the eigenvector associated with the early exponential growth phase of the unconstrained epidemic.
+The outputs from `examples/uk/run.py` are used in two plotting scripts. The first, `plot_time_series.py` generates plots of the proportion of children and adults in each epidemiological compartment over the course of the simulation (not included in the accompanying preprint). The second, `plot_exp_growth.py` generates a plot of prevalence over time plotted on a logarithmic scale on the same axis as an exponential growth curve with the same exponential growth rate which we calibrated the model input to. The closeness of these two curves demonstrates that the initial conditions we choose for our model place us near to the eigenvector associated with the early exponential growth phase of the unconstrained epidemic.
 
 # examples/mixing_sweep
 
@@ -30,13 +30,13 @@ The simulations are carried out in `examples/mixing_sweep/parameter_sweep.py`. T
 * an array of within-household transmission rate reduction levels;
 * an array of between-household transmission rate reduction levels.
 
-The output from 'examples/mixing_sweep/parameter_sweep.py' is used by 'examples/mixing_sweep/plot_sweep_results.py' to generate two figures: a grid of growth rate, peak prevalence, cumulative prevalence, and proportion of households infected as a function of reduction in internal and external mixing rates, and plots of overall and "first pass" attack rate in infected households for two specific levels of within-household mixing reduction level.
+The output from `examples/mixing_sweep/parameter_sweep.py` is used by `examples/mixing_sweep/plot_sweep_results.py` to generate two figures: a grid of growth rate, peak prevalence, cumulative prevalence, and proportion of households infected as a function of reduction in internal and external mixing rates, and plots of overall and "first pass" attack rate in infected households for two specific levels of within-household mixing reduction level.
 
 # examples/long_term_bubbles
 
-In this example we model "support bubble" exemptions to NPIs which reduce between-household transmission rates. We calculate a few epidemiological statistics over a range of reductions in between-household mixing and a range of uptake levels for support bubbles among those households which are eligible. Elligible households are those which contain no more than one adult (i.e. any single-parent household or any adult living alone), and when they join a  support bubble they effectively form a single household with a randomly chosen household from the general population (which may itself also meet the elligibility criteria).
+In this example we model "support bubble" exemptions to NPIs which reduce between-household transmission rates. We calculate a few epidemiological statistics over a range of reductions in between-household mixing and a range of uptake levels for support bubbles among those households which are eligible. Eligible households are those which contain no more than one adult (i.e. any single-parent household or any adult living alone), and when they join a  support bubble they effectively form a single household with a randomly chosen household from the general population (which may itself also meet the eligibility criteria).
 
-The simulations are carried out in `examples/long_term_bubbles/parameter_sweep.py`. The parallelised script takes as input the number of workers to be used in the parallelisation, the range of uptake rates of support bubbles among elligible households, and the range of reductions in between-household transmission rate. These parameter ranges are defined using the same syntax as the `arange` function from numpy (minimum-maximum-increment). By default, the number of workers is set to 8, the range of uptake rates is set to `(0, 1.01, 0.05)`, and the range of between-household mixing reductions is set to `(0, 0.99, 0.05)`. The script generates the following outputs:
+The simulations are carried out in `examples/long_term_bubbles/parameter_sweep.py`. The parallelised script takes as input the number of workers to be used in the parallelisation, the range of uptake rates of support bubbles among eligible households, and the range of reductions in between-household transmission rate. These parameter ranges are defined using the same syntax as the `arange` function from numpy (minimum-maximum-increment). By default, the number of workers is set to 8, the range of uptake rates is set to `(0, 1.01, 0.05)`, and the range of between-household mixing reductions is set to `(0, 0.99, 0.05)`. The script generates the following outputs:
 * a 2D array of estimated growth rates for each pair of parameter values;
 * a 2D array of peak prevalences for each pair of parameter values;
 * a 2D array of cumulative prevalences for each pair of parameter values;
@@ -44,7 +44,7 @@ The simulations are carried out in `examples/long_term_bubbles/parameter_sweep.p
 * an array of support bubble uptake rates;
 * an array of between-household transmission rate reduction levels.
 
-The output from 'examples/long_term_bubbles/parameter_sweep.py' is used by 'examples/long_term_bubbles/plot_sweep_results.py' to generate a grid of growth rate, peak prevalence, cumulative prevalence, and proportion of households infected as a function of reduction in external mixing rates and uptake of support bubbles among elligible households.
+The output from `examples/long_term_bubbles/parameter_sweep.py` is used by `examples/long_term_bubbles/plot_sweep_results.py` to generate a grid of growth rate, peak prevalence, cumulative prevalence, and proportion of households infected as a function of reduction in external mixing rates and uptake of support bubbles among eligible households.
 
 # examples/temp_bubbles
 
@@ -61,7 +61,7 @@ The simulations are carried out in `examples/temp_bubbles/parameter_sweep.py`. T
 * an array of bubbled density parameters.
 The output statistics are outputted for each policy.
 
-The output from 'examples/temp_bubbles/parameter_sweep.py' is used by 'examples/temp_bubbles/plot_sweep_results.py' to generate two figures, visualising the peak and cumulative prevalences as a function of the two density rates associated with each relaxation policy.
+The output from `examples/temp_bubbles/parameter_sweep.py` is used by 'examples/temp_bubbles/plot_sweep_results.py' to generate two figures, visualising the peak and cumulative prevalences as a function of the two density rates associated with each relaxation policy.
 
 # examples/external_isolation
 
