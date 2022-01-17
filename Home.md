@@ -1,6 +1,6 @@
 # Household-structured modelling of Non-Pharmaceutical Intervention
 
-The code in this repository accompanies an arXiv preprint and can be used to reproduce all the results presented in that preprint.
+The code in this repository accompanies [an arXiv preprint](https://arxiv.org/abs/2201.05486) and can be used to reproduce all the results presented in that preprint.
 
 ## Modelling approach
 
